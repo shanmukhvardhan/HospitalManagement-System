@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - HMS{% endblock %}
+
+{% block content %}
+
+<div class="container my-4">
+
+  <div class="row mb-4">
+    <div class="col-md-4 mb-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h6 class="card-title">Doctors</h6>
+          <h3>{{ doctor_count }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h6 class="card-title">Patients</h6>
+          <h3>{{ patient_count }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h6 class="card-title">Appointments</h6>
+          <h3>{{ appointment_count }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h5>Registered Doctors</h5>
+    <a href="{{ url_for('add_doctor') }}" class="btn btn-sm btn-success">Create</a>
+  </div>
+  <div class="list-group mb-4">
+    {% for d in doctors %}
+      <div class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong>Dr. {{ d[1] }}</strong>
+          <div class="text-muted small">
+            {{ d[2] }} &middot; {{ d[5] }} &middot; {{ d[4] }}
+          </div>
+        </div>
+        <div>
+          <a href="{{ url_for('edit_doctor', doctor_id=d[0]) }}" class="btn btn-sm btn-warning me-1">Edit</a>
+          <a href="{{ url_for('delete_doctor', doctor_id=d[0]) }}" class="btn btn-sm btn-danger me-1">Delete</a>
+
+          <a href="{{ url_for('blacklist_doctor', doctor_id=d[0]) }}"
+           class="btn btn-sm btn-secondary">
+          {% if d[6] == 1 %}Unblacklist{% else %}Blacklist{% endif %}
+          </a>
+
+        </div>
+      </div>
+    {% else %}
+      <div class="list-group-item text-muted">No doctors registered yet.</div>
+    {% endfor %}
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h5>Registered Patients</h5>
+  </div>
+  <div class="list-group mb-4">
+    {% for p in patients %}
+      <div class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ p[1] }}</strong>
+          <div class="text-muted small">
+            {{ p[3] }} &middot; {{ p[2] }}
+          </div>
+        </div>
+        <div>
+          <a href="{{ url_for('admin_edit_patient', patient_id=p[0]) }}"
+             class="btn btn-sm btn-warning me-1">Edit</a>
+          <a href="{{ url_for('admin_delete_patient', patient_id=p[0]) }}"
+             class="btn btn-sm btn-danger me-1"
+             onclick="return confirm('Delete this patient?');">
+            Delete
+          </a>
+          <a href="{{ url_for('admin_blacklist_patient', patient_id=p[0]) }}" class="btn btn-sm btn-secondary">
+          {% if p[4] == 1 %}Unblacklist{% else %}Blacklist{% endif %}
+          </a>
+        </div>
+      </div>
+    {% else %}
+      <div class="list-group-item text-muted">No patients registered yet.</div>
+    {% endfor %}
+  </div>
+
+  <h5>Upcoming Appointments</h5>
+  <div class="table-responsive">
+    <table class="table table-sm table-bordered align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Sr No.</th>
+          <th>Patient Name</th>
+          <th>Doctor Name</th>
+          <th>Department</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Patient History</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in appointments %}
+          
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ a[2] }}</td>  
+            <td>{{ a[3] }}</td>  
+            <td>{{ a[4] }}</td>  
+            <td>{{ a[5] }}</td> 
+            <td>{{ a[6] }}</td> 
+            <td>
+            <a href="{{ url_for('admin_patient_history', patient_id=a[1]) }}"
+               class="btn btn-sm btn-outline-primary">
+              View History
+            </a>
+            </td>
+
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="7" class="text-muted text-center">
+              No upcoming appointments.
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Doctor Availability{% endblock %}
+
+{% block content %}
+<h4>Doctor's Availability</h4>
+<p class="text-muted">Select your available slots for the next 7 days.</p>
+
+
+<form method="post">
+  <div class="row g-3">
+    {% for day in days %}
+  <div class="col-12 d-flex align-items-center">
+    
+    <div class="me-3" style="min-width: 110px;">
+      <button type="button" class="btn btn-sm btn-light w-100" disabled>
+        {{ day.display_date }}
+      </button>
+    </div>
+
+    
+    <div class="me-2">
+      <label class="btn btn-sm w-100 {% if day.morning %}btn-success active{% else %}btn-outline-danger{% endif %}">
+        <input type="checkbox"
+               name="slots"
+               value="{{ day.date }}_morning"
+               class="btn-check"
+               autocomplete="off"
+               {% if day.morning %}checked{% endif %}>
+        08:00 - 12:00 am
+      </label>
+    </div>
+
+   
+    <div>
+      <label class="btn btn-sm w-100 {% if day.evening %}btn-success active{% else %}btn-outline-danger{% endif %}">
+        <input type="checkbox"
+               name="slots"
+               value="{{ day.date }}_evening"
+               class="btn-check"
+               autocomplete="off"
+               {% if day.evening %}checked{% endif %}>
+        04:00 - 9:00 pm
+      </label>
+    </div>
+  </div>
+{% endfor %}
+
+  </div>
+
+  <div class="d-flex justify-content-between mt-4">
+    <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-secondary btn-sm">Back</a>
+    <button type="submit" class="btn btn-primary btn-sm">Save</button>
+  </div>
+</form>
+{% endblock %}

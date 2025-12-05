@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Hospital Management System{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light rounded-3">
+  <div class="container py-4">
+    <div class="row align-items-center">
+      <div class="col-md-7">
+        <h1 class="display-6 fw-semibold mb-3">Hospital Management System</h1>
+        <p class="lead mb-4">
+          Book appointments, manage patient records, and coordinate care between doctors,
+          patients, and administrators from a single, easy-to-use portal.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">Login</a>
+          <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-lg">
+            Register as Patient
+          </a>
+        </div>
+      </div>
+      <div class="col-md-5 d-none d-md-block">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title mb-3">At a glance</h5>
+            <ul class="list-unstyled mb-0">
+              <li class="mb-2">• Online appointment booking</li>
+              <li class="mb-2">• Doctor dashboards with availability</li>
+              <li class="mb-2">• Admin control over doctors & patients</li>
+              <li>• Patient history and treatments in one place</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mt-4">
+  <div class="row text-center">
+    <div class="col-md-4 mb-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Patients</h5>
+          <p class="text-muted mb-2">Book visits, view history, and manage your profile.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Doctors</h5>
+          <p class="text-muted mb-2">Manage appointments, treatments, and availability.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Admin</h5>
+          <p class="text-muted mb-2">Oversee users, appointments, and blacklist control.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

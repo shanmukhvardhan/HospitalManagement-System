@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Welcome Dr. {{ doctor_name }}</h4>
+</div>
+<p class="text-muted">Specialization: {{ specialization }}</p>
+
+<h5 class="mt-3">Upcoming Appointments</h5>
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle">
+    <thead class="table-light">
+      <tr>
+        <th style="width: 8%;">Sr No.</th>
+        <th style="width: 25%;">Patient Name</th>
+        <th style="width: 18%;">Patient History</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in upcoming_appointments %}
+        {# a: (appt_id, patient_id, patient_name, date, time, status) #}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ a[2] }}</td>
+          <td>
+            <a href="{{ url_for('doctor_patient_history', patient_id=a[1]) }}"
+               class="btn btn-sm btn-outline-primary">
+              View
+            </a>
+          </td>
+          <td>
+            <a href="{{ url_for('edit_treatment', appointment_id=a[0]) }}"
+               class="btn btn-sm btn-primary me-1">Update</a>
+            <a href="{{ url_for('complete_appointment', appointment_id=a[0]) }}"
+               class="btn btn-sm btn-success me-1">Mark as complete</a>
+            <a href="{{ url_for('cancel_appointment', appointment_id=a[0]) }}"
+               class="btn btn-sm btn-danger">Cancel</a>
+          </td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="4" class="text-center text-muted">
+            No upcoming appointments.
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h5 class="mt-4">Assigned Patients</h5>
+<ul class="list-group mb-3">
+  {% for p in assigned_patients %}
+    {# p: (patient_id, patient_name) #}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <span>{{ p[1] }}</span>
+      <a href="{{ url_for('doctor_patient_history', patient_id=p[0]) }}"
+         class="btn btn-sm btn-outline-primary">
+        View
+      </a>
+    </li>
+  {% else %}
+    <li class="list-group-item text-muted">No assigned patients yet.</li>
+  {% endfor %}
+</ul>
+
+<div class="d-flex justify-content-end">
+  <a href="{{ url_for('doctor_availability') }}"
+     class="btn btn-sm btn-outline-success">
+    Provide Availability
+  </a>
+</div>
+{% endblock %}

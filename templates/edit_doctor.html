@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h4 class="card-title mb-3 text-center">Edit Doctor</h4>
+
+          <form method="POST">
+            <div class="mb-3">
+              <label class="form-label">Full Name</label>
+              <input type="text" name="name" class="form-control" value="{{ doctor[1] }}" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Specialization / Department</label>
+              <select name="specialization" class="form-control" required>
+                <option value="">-- Select Department --</option>
+                {% set current = doctor[2] %}
+                {% for dep in [
+                  'General Medicine','Cardiology','Orthopedics','Pediatrics',
+                  'Gynecology','Neurology','Dermatology','Oncology','Psychiatry'] %}
+                  <option value="{{ dep }}" {% if dep == current %}selected{% endif %}>{{ dep }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Phone</label>
+              <input type="text" name="phone" class="form-control" value="{{ doctor[3] }}" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" value="{{ doctor[4] }}" required>
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">← Back</a>
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

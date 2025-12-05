@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Doctor Availability{% endblock %}
+
+{% block content %}
+<h4>Doctor's Availability</h4>
+<p class="text-muted">Select a slot to book with Dr. {{ doctor_name }}.</p>
+
+<form method="post">
+  <div class="row g-3">
+    {% for day in days %}
+      <div class="col-12 d-flex align-items-center">
+        
+        <div class="me-3" style="min-width: 110px;">
+          <button type="button" class="btn btn-sm btn-light w-100" disabled>
+            {{ day.display_date }}
+          </button>
+        </div>
+
+        
+        <div class="me-2">
+          {% if day.morning %}
+           
+            <input type="radio"
+                   class="btn-check"
+                   id="slot-{{ day.date }}-morning"
+                   name="slot"
+                   value="{{ day.date }}_morning"
+                   autocomplete="off">
+            <label class="btn btn-sm btn-success w-100"
+                   for="slot-{{ day.date }}-morning">
+              08:00 - 12:00 am
+            </label>
+          {% else %}
+            
+            <button type="button"
+                    class="btn btn-sm btn-outline-secondary w-100"
+                    disabled>
+              08:00 - 12:00 am
+            </button>
+          {% endif %}
+        </div>
+
+      
+        <div>
+          {% if day.evening %}
+            <input type="radio"
+                   class="btn-check"
+                   id="slot-{{ day.date }}-evening"
+                   name="slot"
+                   value="{{ day.date }}_evening"
+                   autocomplete="off">
+            <label class="btn btn-sm btn-success w-100"
+                   for="slot-{{ day.date }}-evening">
+              04:00 - 9:00 pm
+            </label>
+          {% else %}
+            <button type="button"
+                    class="btn btn-sm btn-outline-secondary w-100"
+                    disabled>
+              04:00 - 9:00 pm
+            </button>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="d-flex justify-content-between mt-4">
+    <a href="{{ url_for('patient_department', department=department) }}"
+       class="btn btn-secondary btn-sm">
+      Back
+    </a>
+    <button type="submit" class="btn btn-primary btn-sm">Book</button>
+  </div>
+</form>
+{% endblock %}

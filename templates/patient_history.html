@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Patient History{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Patient History</h4>
+
+  {% if role == 'patient' %}
+    <a href="{{ url_for('patient_dashboard') }}" class="btn btn-sm btn-outline-secondary">Back</a>
+  {% elif role == 'doctor' %}
+    <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-sm btn-outline-secondary">Back</a>
+  {% elif role == 'admin' %}
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-sm btn-outline-secondary">Back</a>
+  {% endif %}
+</div>
+
+<div class="mb-3">
+  <p class="mb-1"><strong>Patient Name:</strong> {{ patient_name }}</p>
+  {% if visits and visits[0][3] %}
+    <p class="mb-1"><strong>Doctor's Name:</strong> Dr. {{ visits[0][3] }}</p>
+  {% endif %}
+  {% if visits and visits[0][4] %}
+    <p class="mb-1"><strong>Department / Specialization:</strong> {{ visits[0][4] }}</p>
+  {% endif %}
+</div>
+
+<div class="table-responsive">
+  <table class="table table-sm table-bordered align-middle">
+    <thead class="table-light">
+      <tr>
+        <th style="width: 6%;">Visit No.</th>
+        <th style="width: 14%;">Date</th>
+        <th style="width: 14%;">Time</th>
+        <th>Diagnosis</th>
+        <th>Prescription</th>
+        <th>Medicines</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for v in visits %}
+        {# v: (id, date, time, doctor_name, specialization, diagnosis, prescription, medicines) #}
+        <tr>
+          <td>{{ loop.index }}.</td>
+          <td>{{ v[1] }}</td>
+          <td>{{ v[2] }}</td>
+          <td>{{ v[5] or '-' }}</td>
+          <td>{{ v[6] or '-' }}</td>
+          <td>{{ v[7] or '-' }}</td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="6" class="text-center text-muted">
+            No completed visits yet.
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Doctor Details{% endblock %}
+
+{% block content %}
+<h4>Dr. {{ doctor[0] }}</h4>
+<p class="text-muted mb-2">{{ doctor[1] }}</p>
+
+<ul class="list-unstyled mb-3">
+  <li><strong>Phone:</strong> {{ doctor[2] or '-' }}</li>
+  <li><strong>Email:</strong> {{ doctor[3] or '-' }}</li>
+</ul>
+
+<p class="text-muted">
+  This doctor is a specialist in {{ doctor[1] }} and is available for consultation based on the schedule configured in the system.
+</p>
+
+<div class="d-flex justify-content-between mt-3">
+  <a href="{{ url_for('patient_department', department=doctor[1]) }}"
+     class="btn btn-secondary btn-sm">
+    Go Back
+  </a>
+  <a href="{{ url_for('patient_check_availability', doctor_id=doctor_id) }}"
+     class="btn btn-primary btn-sm">
+    Check availability
+  </a>
+</div>
+{% endblock %}

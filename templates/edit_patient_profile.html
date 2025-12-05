@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<h4>Edit Your Profile</h4>
+
+<form method="post" class="card p-3">
+  <div class="mb-3">
+    <label class="form-label">Full Name</label>
+    <input type="text" name="name" class="form-control" value="{{ patient[1] }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Phone</label>
+    <input type="text" name="phone" class="form-control" value="{{ patient[2] }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Address</label>
+    <textarea name="address" class="form-control" rows="3">{{ patient[3] }}</textarea>
+  </div>
+
+  <div class="d-flex justify-content-between">
+    <a href="{{ url_for('patient_dashboard') }}" class="btn btn-secondary btn-sm">Cancel</a>
+    <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+  </div>
+</form>
+{% endblock %}

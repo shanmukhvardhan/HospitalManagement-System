@@ -1,0 +1,50 @@
+:root {
+ 
+  --hms-bg: #f5f7f9;           
+  --hms-surface: #ffffff;      
+
+ 
+  --hms-default: #2f3b42;      
+  --hms-heading: #1f2930;      
+
+  
+  --hms-accent: #0097a7;      
+  --hms-accent-hover: #007c8a;
+
+  
+  --bs-body-bg: var(--hms-bg);
+  --bs-body-color: var(--hms-default);
+  --bs-primary: var(--hms-accent);
+  --bs-primary-rgb: 0,151,167;
+  --bs-link-color: var(--hms-accent);
+  --bs-link-hover-color: var(--hms-accent-hover);
+  --bs-navbar-bg: #1f2930;
+}
+
+
+.navbar.bg-primary {
+  background-color: #1f2930 !important;   
+}
+.navbar .nav-link,
+.navbar .navbar-brand {
+  color: #ffffff !important;
+}
+.navbar .nav-link:hover,
+.navbar .navbar-brand:hover {
+  color: #e0f7fa !important;             
+}
+
+
+.btn-primary {
+  background-color: var(--hms-accent);
+  border-color: var(--hms-accent);
+}
+.btn-primary:hover {
+  background-color: var(--hms-accent-hover);
+  border-color: var(--hms-accent-hover);
+}
+
+
+.card {
+  background-color: var(--hms-surface);
+}

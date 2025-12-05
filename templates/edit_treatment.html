@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Treatment Details{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title mb-3">Treatment Details</h4>
+
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Diagnosis</label>
+            <textarea name="diagnosis" class="form-control" rows="2">{{ treatment[0] if treatment else '' }}</textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Prescription</label>
+            <textarea name="prescription" class="form-control" rows="2">{{ treatment[1] if treatment else '' }}</textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Medicines</label>
+            <textarea name="medicines" class="form-control" rows="2">{{ treatment[2] if treatment else '' }}</textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Notes</label>
+            <textarea name="notes" class="form-control" rows="3">{{ treatment[3] if treatment else '' }}</textarea>
+          </div>
+
+          <button type="submit" class="btn btn-success">Save</button>
+          <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-secondary">Back</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

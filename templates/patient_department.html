@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ department }} - Department{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Department of {{ department }}</h4>
+  <div class="small">
+    <a href="{{ url_for('patient_history') }}" class="btn btn-sm btn-outline-primary">History</a>
+    
+  </div>
+</div>
+
+<h6>Overview</h6>
+<p class="text-muted">
+  This department handles cases related to {{ department }} and provides specialist consultation and treatment.
+</p>
+
+<h6>Doctors' list</h6>
+<div class="list-group">
+  {% for d in doctors %}
+    {# d: (id, name, specialization, phone, email) #}
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      <span>Dr. {{ d[1] }}</span>
+      <div>
+        <a href="{{ url_for('patient_check_availability', doctor_id=d[0]) }}"
+           class="btn btn-sm btn-outline-success me-2">
+          Check availability
+        </a>
+        <a href="{{ url_for('patient_doctor_details', doctor_id=d[0]) }}"
+           class="btn btn-sm btn-outline-primary">
+          View details
+        </a>
+      </div>
+    </div>
+  {% else %}
+    <div class="list-group-item text-muted">
+      No doctors available in this department.
+    </div>
+  {% endfor %}
+</div>
+
+<a href="{{ url_for('patient_dashboard') }}" class="btn btn-secondary btn-sm mt-3">
+  Back to dashboard
+</a>
+{% endblock %}
